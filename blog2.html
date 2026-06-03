@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="box bg-light">
+        <div class="container-fluid box">
+          <div class="row">
+            <div class="col-1 mt-2"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZBSPpR08P9vqCXeyXrHPaqLOwNew-df2E-g&s" height="70px" width="70px"></div>
+            
+            <div class="col-2"></div>
+            <div class="col-1 mt-3 p-3">
+              <button class="btn btn-outline-light text-dark fw-bolder"><a class="nav-link fw-bold" href="home.html">Home</a></button>
+            </div>
+            <div class="col-1 mt-3 p-3">
+              <button class="btn btn-outline-light text-dark fw-bolder"><a class="nav-link fw-bold" href="cource.html">Cource</a></button>
+            </div>
+            <div class="col-1 mt-3 p-3">
+              <button class="btn btn-outline-light text-dark fw-bolder"><a class="nav-link fw-bold" href="batch.html">Batches</a></button>
+            </div>
+            <div class="col-1 mt-3 p-3">
+              <button class="btn btn-outline-light text-dark fw-bolder"><a class="nav-link fw-bold" href="intership.html">Intership</a></button>
+            </div>
+            <div class="col-1 mt-3 p-3">
+              <button class="btn btn-outline-light text-dark fw-bolder"><a class="nav-link fw-bold" href="placement.html">Placement</a></button>
+            </div>
+            <div class="col-1 mt-3 p-3">
+              <button class="btn btn-outline-light text-dark fw-bolder"><a class="nav-link fw-bold" href="jobs.html">Jobs</a></button>
+            </div>
+            <div class="col-1 mt-3 p-3">
+              <button class="btn btn-outline-light text-dark fw-bolder"><a class="nav-link fw-bold" href="blog.html">Blogs</a></button>
+            </div>
+            <div class="col-2 mt-3 p-3">
+              <button class="contact fw-bolder">Contact Us</button>
+            </div>
+          </div>
+        </div>
+        </header>
+
+    
+
+  <section>
+  <div class="container mt-5">
+    <h2 class="text-center mt-5">Blog Details</h2>
+    <hr class="text-danger">
+
+    <div class="row align-items-start">
+      
+      <!-- Left: Main Blog Image -->
+      <div class="col-lg-7 col-md-12 blogdetails shadow-lg">
+        <img src="https://a2zithub.org/training/uploads/165658787657164737.png" 
+             alt="Blog Image" class="img-fluid rounded shadow">
+
+             <h4 class="p-2 mt-3">gRPC vs. REST: Getting Started With the Best API Protocol.</h4>
+
+             <p class="mt-2 p-2">In today’s technology landscape, most projects require the use of APIs. APIs bridge communication between services that may represent a single, complex system but may also reside on separate machines or use multiple, incompatible networks or languages.</p>
+
+             <p class="p-2 mt-2">Many standard technologies address the interservice communication needs of distributed systems, such as REST, SOAP, GraphQL, or gRPC. While REST is a favored approach, gRPC is a worthy contender, offering high performance, typed contracts, and excellent tooling.</p>
+
+             <h5 class="p-2">REST Overview</h5>
+             <p class="p-2">Representational state transfer (REST) is a means of retrieving or manipulating a service’s data. A REST API is generally built on the HTTP protocol, using a URI to select a resource and an HTTP verb (e.g., GET, PUT, POST) to select the desired operation. Request and response bodies contain data that is specific to the operation, while their headers provide metadata. To illustrate, let’s look at a simplified example of retrieving a product via a REST API.</p>
+
+
+             <p class="p-2">Here, we request a product resource with an ID of 11 and direct the API to respond in JSON format:</p>
+
+             <pre class="p-2">GET /products/11 HTTP/1.1
+                 Accept: application/json</pre>
+
+            <p class="p-2">Given this request, our response (irrelevant headers omitted) may look like:</p>
+
+            <pre class="p-2">HTTP/1.1 200 OK
+Content-Type: application/json</pre>
+
+          <pre class="p-2">{ id: 11, name: "Purple Bowtie", sku: "purbow", price: { amount: 100, currencyCode: "USD"  }  }</pre>
+
+             <p class="p-2">While JSON may be human-readable, it is not optimal when used between services. The repetitive nature of referencing property names—even when compressed—can lead to bloated messages. Let’s look at an alternative to address this concern.</p>
+
+             <h2 class="p-2">gRPC Overview</h2>
+
+             <p class="mt-2 p-2">gRPC Remote Procedure Call (gRPC) is an open-source, contract-based, cross-platform communication protocol that simplifies and manages interservice communication by exposing a set of functions to external clients.</p>
+
+             <p class="p-2">Built on top of HTTP/2, gRPC leverages features such as bidirectional streaming and built-in Transport Layer Security (TLS). gRPC enables more efficient communication through serialized binary payloads. It uses protocol buffers by default as its mechanism for structured data serialization, similar to REST’s use of JSON.</p>
+
+             <p class="p-2">Unlike JSON, however, protocol buffers are more than a serialized format. They include three other major parts:</p>
+
+             <p class="p-2 mt-2">●A contract definition language found in .proto files (We’ll follow proto3, the latest protocol buffer language specification.)<br>
+             ● Generated accessor-function code<br>
+             ● Language-specific runtime libraries</p>
+
+             <p class="p-2 mt-2">
+               The remote functions that are available on a service (defined in a .proto file) are listed inside the service node in the protocol buffer file. As developers, we get to define these functions and their parameters using protocol buffers’ rich type system. This system supports various numeric and date types, lists, dictionaries, and nullables to define our input and output messages.
+             </p>
+
+             
+
+             <p class="p-2 mt-2">These service definitions need to be available to both the server and the client. Unfortunately, there is no default mechanism to share these definitions aside from providing direct access to the .proto file itself.</p>
+              </div>
+
+
+
+
+
+
+
+      <!-- Right: Recent Articles -->
+      <div class="col-1"></div>
+      <div class="col-lg-4 col-md-12 mt-4 mt-lg-0 recent-articles">
+        <h4 class="p-2 fw-bold recentpost"> Recent Posts</h4>
+        <hr class="bg-info fw-bolder">
+
+        <!-- Article 1 -->
+        <div class="row java mb-2">
+          <div class="col-3 p-2">
+            <img src="https://a2zithub.org/training/uploads/165658794566933175.png" class="img-fluid rounded">
+          </div>
+          <div class="col-9 d-flex align-items-center">
+            <p class="mb-0">An In-depth Look at C++ vs. Java</p>
+          </div>
+        </div>
+
+        <!-- Article 2 -->
+        <div class="row java mb-2">
+          <div class="col-3 p-2">
+            <img src="https://a2zithub.org/training/uploads/165658787657164737.png" class="img-fluid rounded">
+          </div>
+          <div class="col-9 d-flex align-items-center">
+            <p class="mb-0">Exploring Python for Beginners</p>
+          </div>
+        </div>
+
+        <!-- Article 3 -->
+        <div class="row java mb-2">
+          <div class="col-3 p-2">
+            <img src="https://a2zithub.org/training/uploads/165658781329287057.png" class="img-fluid rounded">
+          </div>
+          <div class="col-9 d-flex align-items-center">
+            <p class="mb-0">Mastering HTML & CSS</p>
+          </div>
+        </div>
+
+        <!-- Article 4 -->
+        <div class="row java mb-2">
+          <div class="col-3 p-2">
+            <img src="https://a2zithub.org/training/uploads/165658769473397176.png" class="img-fluid rounded">
+          </div>
+          <div class="col-9 d-flex align-items-center">
+            <p class="mb-0">How JavaScript Powers the Web</p>
+          </div>
+        </div>
+
+        <!-- Article 5 -->
+        <div class="row java mb-2">
+          <div class="col-3 p-2">
+            <img src="https://a2zithub.org/training/uploads/165658340884542238.jpg" class="img-fluid rounded">
+          </div>
+          <div class="col-9 d-flex align-items-center">
+            <p class="mb-0">AI and Machine Learning Basics</p>
+          </div>
+        </div>
+
+        <h4 class="p-2 mt-4">ONLINE TRAINING FEATURES</h4>
+        <hr>
+
+        <div class="col-8 bulb shadow-lg text-center"><ion-icon name="bulb-outline"></ion-icon><h5>Live Training</h5></div>
+            
+        <div class="col-8 mt-3 bulb shadow-lg text-center"><ion-icon name="bulb-outline"></ion-icon><h5> Real-Time Expert Trainers</h5></div>
+
+        <div class="col-8 mt-3 bulb shadow-lg text-center"><ion-icon name="bulb-outline"></ion-icon><h5>  Industry Specific Scenarios</h5></div>
+
+        <div class="col-8 mt-3 bulb shadow-lg text-center"><ion-icon name="bulb-outline"></ion-icon><h5> Video Recording Sessions</h5></div>
+
+       <div class="col-8 mt-3 bulb shadow-lg text-center"><ion-icon name="bulb-outline"></ion-icon><h5>  Self- Placed</h5></div>
+
+       <div class="col-8 mt-3 bulb shadow-lg text-center"><ion-icon name="bulb-outline"></ion-icon><h5>   Offline & Online Session</h5></div>
+
+      <div class="col-8 mt-3 bulb shadow-lg text-center"><ion-icon name="bulb-outline"></ion-icon><h5> availability + Real Time Concept</h5></div>
+
+      <div class="col-8 mt-3 bulb shadow-lg text-center"><ion-icon name="bulb-outline"></ion-icon><h5>  MNC & Top IT Companies + Certificate</h5></div>
+</div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot mt-5">
+          <div class="container">
+            <div class="row">
+              <div class="col-3 mt-5">
+                <h2>Useful Links</h2><br>
+                <h6>Home</h6><br>
+                <h6>About Us</h6><br>
+                <h6>FAQ</h6><br>
+                <h6>Terms of service</h6><br>
+                <h6>Privacy policy</h6><br>
+                <h6>Contact Us</h6><br>
+                 </div>
+
+           <div class="col-3 mt-5">
+            <h2>Contact Us</h2>
+             <p class="float-start">Office 1 :- Balikashram Rd, Bagade Mala, Ahmednagar, Maharashtra 414001 Phone: +91 9011144920
+              Email: a2zinfotech@gmail.com</p>
+               
+              <p>Office 2 :- Gangapur Rd, near Prasad Circle, Shramik Nagar, Uday Nagar, Nashik, Maharashtra 422013
+                 Phone: +91 7796144920
+                  Email: info@a2zithub.org</p>
+               </div>
+                 <div class="col-1"></div>
+               <div class="col-3  mt-5">
+               <p><b>About A2Z IT HUB PVT LTD</b><br><br>
+                  A2Z IT HUB PVT LTD was founded in 2018 with a passion for create Digital coding World. Since then, we have</p>
+                  <span>
+                 <a class="nav-link fw-bold" href="https://www.facebook.com/a2z.infotech.india/"><ion-icon name="logo-facebook"></ion-icon></a>
+                  <a class="nav-link fw-bold" href="https://api.whatsapp.com/send/?phone=9011144920&text=Hello+there%21&type=phone_number&app_absent=0"><ion-icon name="logo-whatsapp"></ion-icon>
+                  <a class="nav-link fw-bold" href="https://www.linkedin.com/company/a2zinfotechs/posts/?feedView=all"><ion-icon name="logo-linkedin"></ion-icon></a>
+                  <a class="nav-link fw-bold" href="https://www.instagram.com/a2z.ithub"><ion-icon name="logo-instagram"></ion-icon></a>
+                  <a class="nav-link fw-bold" href="http://youtube.com/@a2zinfotechs355"><ion-icon name="logo-youtube"></ion-icon></a>
+                </a>
+                  </div>
+                  </div>
+                      </div>
+
+                  <hr>
+                  <h5 class="text-center">© Copyright A2Z IT HUB. All Rights Reserved Designed by <a href="https://a2zithub.org/training/a2z/courses">A2Z IT HUB PVT LTD</a></h5>
+            
+        </footer>
+      </main>
+    </body>
+    </html>
